@@ -5,12 +5,16 @@ import "./globals.css";
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
   variable: "--font-geist-sans",
-  weight: "100 900",
 });
+
 const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
-  weight: "100 900",
+});
+
+const hackernoonFont = localFont({
+  src: "./fonts/HackerNoonV2-Regular.ttf",
+  variable: "--font-hackernoon",
 });
 
 export const metadata: Metadata = {
@@ -24,12 +28,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${hackernoonFont.variable}`}
+    >
+      <body>{children}</body>
     </html>
   );
 }
